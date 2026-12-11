@@ -24,4 +24,10 @@ response = client.chat.completions.create(
     ],
 )
 
-print(response.choices[0].message.content)
+if response.usage != None:
+    print("Prompt tokens:", response.usage.prompt_tokens)
+    print("Response tokens:", response.usage.completion_tokens)
+else:
+    raise RuntimeError("No API response/ failed API request")
+
+print("Response:", response.choices[0].message.content)

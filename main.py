@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 
-def generate_content(client, messages):
+def generate_content(client, messages, verbose):
     response = client.chat.completions.create(
         model="openrouter/free",
         messages=messages,
@@ -14,8 +14,10 @@ def generate_content(client, messages):
     if response.usage is None:
         raise RuntimeError("No API response / failed API request")
 
-    print("Prompt tokens:", response.usage.prompt_tokens)
-    print("Response tokens:", response.usage.completion_tokens)
+    if verbose:
+        print("Prompt tokens:", response.usage.prompt_tokens)
+        print("Response tokens:", response.usage.completion_tokens)
+
     print("Response:", response.choices[0].message.content)
 
 
@@ -32,13 +34,17 @@ def main():
 
     parser = argparse.ArgumentParser(description="Agent")
     parser.add_argument("user_prompt", type=str, help="Expecting user prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
 
     messages = [
         {"role": "user", "content": args.user_prompt},
     ]
 
-    generate_content(client, messages)
+    if args.verbose:
+        print("User prompt:", args.user_prompt)
+
+    generate_content(client, messages, args.verbose)
 
 
 if __name__ == "__main__":

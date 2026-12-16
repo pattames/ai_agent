@@ -8,17 +8,17 @@ def test() -> None:
     print("")
 
     result = get_files_info("calculator", "pkg")
-    print("Result for '/bin' directory:")
+    print("Result for 'pkg' directory:")
     print(result)
     print("")
 
     result = get_files_info("calculator", "/bin")
-    print("Result for '../' directory:")
+    print("Result for '/bin' directory:")
     print(result)
     print("")
 
     result = get_files_info("calculator", "../")
-    print("Result for 'main.py':")
+    print("Result for '../' directory:")
     print(result)
 
 
